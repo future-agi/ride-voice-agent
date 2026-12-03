@@ -17,8 +17,8 @@ from livekit.agents import (
     cli,
     room_io,
 )
-from livekit.plugins import ai_coustics, deepgram, google, silero
-from uber_voice_agent.config import build_deepgram_stt, google_llm_kwargs
+from livekit.plugins import ai_coustics, deepgram, openai, silero
+from uber_voice_agent.config import agentcc_llm_kwargs, build_deepgram_stt
 from uber_voice_agent.ride_agent import RideBookingAgent
 from uber_voice_agent.state import BookingState
 from uber_voice_agent.tools_client import ToolsClient
@@ -199,10 +199,10 @@ async def entrypoint(ctx: JobContext) -> None:
     )
     session = AgentSession(
         stt=build_deepgram_stt(deepgram_key, stt_model),
-        llm=google.LLM(
-            model=os.environ.get("AGENT_LLM_MODEL", "gemini-2.5-flash-lite"),
+        llm=openai.LLM(
+            model=os.environ.get("AGENT_LLM_MODEL", "gpt-4o-mini"),
             temperature=float(os.environ.get("AGENT_LLM_TEMPERATURE", "0.2")),
-            **google_llm_kwargs(),
+            **agentcc_llm_kwargs(),
         ),
         tts=deepgram.TTS(
             api_key=deepgram_key,

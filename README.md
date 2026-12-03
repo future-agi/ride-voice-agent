@@ -2,12 +2,13 @@
 
 A local-first LiveKit voice worker for inbound ride booking. It follows the same
 audio pipeline as the tested customer-support agent: Deepgram speech-to-text,
-Gemini or Vertex for the language model, Deepgram text-to-speech, Silero voice
-activity detection, and AI-coustics phone audio enhancement.
+an OpenAI-compatible language model reached through Future AGI's Agent Command
+Center (AgentCC) gateway, Deepgram text-to-speech, Silero voice activity
+detection, and AI-coustics phone audio enhancement.
 
 The application code, prompts, transactional state, tools API, fares, rider data,
 OTP demo, and Postgres database all run on your machine. LiveKit Cloud remains the
-media and SIP control plane, and Deepgram plus Gemini/Vertex remain model providers.
+media and SIP control plane, and Deepgram plus the AgentCC gateway remain model providers.
 This is intentional: inbound LiveKit SIP telephony needs a reachable LiveKit
 deployment. No application data service is hosted by this repository.
 
@@ -27,7 +28,7 @@ deployment. No application data service is hosted by this repository.
 ## Quick start
 
 Requirements: Docker Desktop, Python 3.11–3.13, `uv`, a LiveKit Cloud project,
-Deepgram credentials, and either Gemini API or Google Vertex credentials.
+Deepgram credentials, and an Agent Command Center API key.
 
 1. Create local configuration:
 
@@ -36,8 +37,10 @@ Deepgram credentials, and either Gemini API or Google Vertex credentials.
    ```
 
    Fill in `LIVEKIT_URL`, `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET`,
-   `DEEPGRAM_API_KEY`, and `GEMINI_API_KEY`. For Vertex, use the three commented
-   Google Cloud variables instead. Never commit `.env.local`.
+   `DEEPGRAM_API_KEY`, and `AGENTCC_API_KEY`. `AGENTCC_BASE_URL` defaults to
+   `https://gateway.futureagi.com/v1`, and `AGENT_LLM_MODEL` (default
+   `gpt-4o-mini`) must be a model your AgentCC key routes. Never commit
+   `.env.local`.
 
 2. Start Postgres and the tools API:
 

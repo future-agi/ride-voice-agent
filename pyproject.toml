@@ -12,7 +12,7 @@ dependencies = [
   "livekit-agents>=1.6.9,<2",
   "livekit-plugins-ai-coustics~=0.2",
   "livekit-plugins-deepgram>=1.6.10,<2",
-  "livekit-plugins-google>=1.6.10,<2",
+  "livekit-plugins-openai>=1.6.10,<2",
   "livekit-plugins-silero>=1.6.10,<2",
   "python-dotenv>=1,<2",
 ]

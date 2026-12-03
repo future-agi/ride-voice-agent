@@ -12,19 +12,13 @@ def build_deepgram_stt(api_key: str, model: str):
     return deepgram.STT(api_key=api_key, model=model)
 
 
-def google_llm_kwargs() -> dict:
-    project = os.environ.get("GOOGLE_CLOUD_PROJECT")
-    credentials = os.environ.get("GOOGLE_APPLICATION_CREDENTIALS")
-    if project and credentials:
-        return {
-            "vertexai": True,
-            "project": project,
-            "location": os.environ.get("GOOGLE_CLOUD_LOCATION", "us-central1"),
-        }
-    api_key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
-    if api_key:
-        return {"vertexai": False, "api_key": api_key}
-    raise ValueError(
-        "Set GOOGLE_APPLICATION_CREDENTIALS and GOOGLE_CLOUD_PROJECT for Vertex, "
-        "or set GEMINI_API_KEY for Gemini."
-    )
+AGENTCC_DEFAULT_BASE_URL = "https://gateway.futureagi.com/v1"
+
+
+def agentcc_llm_kwargs() -> dict[str, str]:
+    """Connection settings for the OpenAI-compatible Agent Command Center gateway."""
+    api_key = os.environ.get("AGENTCC_API_KEY", "").strip()
+    if not api_key:
+        raise ValueError("Set AGENTCC_API_KEY to an Agent Command Center API key.")
+    base_url = os.environ.get("AGENTCC_BASE_URL", "").strip() or AGENTCC_DEFAULT_BASE_URL
+    return {"base_url": base_url, "api_key": api_key}
