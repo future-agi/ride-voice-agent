@@ -37,7 +37,7 @@ Deepgram credentials, and an Agent Command Center API key.
    ```
 
    Fill in `LIVEKIT_URL`, `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET`,
-   `DEEPGRAM_API_KEY`, and `AGENTCC_API_KEY`. `AGENTCC_BASE_URL` defaults to
+   `DEEPGRAM_API_KEY`, and `AGENT_LLM_API_KEY`. `AGENT_LLM_BASE_URL` defaults to
    `https://gateway.futureagi.com/v1`, and `AGENT_LLM_MODEL` (default
    `gpt-4o-mini`) must be a model your AgentCC key routes. Never commit
    `.env.local`.

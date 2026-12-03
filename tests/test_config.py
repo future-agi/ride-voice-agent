@@ -14,21 +14,21 @@ def test_phone_nova_uses_deepgram_v1() -> None:
 @pytest.mark.parametrize("value", [None, "", "   "])
 def test_agentcc_requires_api_key(monkeypatch: pytest.MonkeyPatch, value) -> None:
     if value is None:
-        monkeypatch.delenv("AGENTCC_API_KEY", raising=False)
+        monkeypatch.delenv("AGENT_LLM_API_KEY", raising=False)
     else:
-        monkeypatch.setenv("AGENTCC_API_KEY", value)
+        monkeypatch.setenv("AGENT_LLM_API_KEY", value)
 
-    with pytest.raises(ValueError, match="AGENTCC_API_KEY"):
+    with pytest.raises(ValueError, match="AGENT_LLM_API_KEY"):
         agentcc_llm_kwargs()
 
 
 @pytest.mark.parametrize("value", [None, ""])
 def test_agentcc_defaults_base_url(monkeypatch: pytest.MonkeyPatch, value) -> None:
-    monkeypatch.setenv("AGENTCC_API_KEY", "test-key")
+    monkeypatch.setenv("AGENT_LLM_API_KEY", "test-key")
     if value is None:
-        monkeypatch.delenv("AGENTCC_BASE_URL", raising=False)
+        monkeypatch.delenv("AGENT_LLM_BASE_URL", raising=False)
     else:
-        monkeypatch.setenv("AGENTCC_BASE_URL", value)
+        monkeypatch.setenv("AGENT_LLM_BASE_URL", value)
 
     assert agentcc_llm_kwargs() == {
         "base_url": "https://gateway.futureagi.com/v1",
@@ -37,8 +37,8 @@ def test_agentcc_defaults_base_url(monkeypatch: pytest.MonkeyPatch, value) -> No
 
 
 def test_agentcc_env_overrides(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv("AGENTCC_API_KEY", " test-key ")
-    monkeypatch.setenv("AGENTCC_BASE_URL", "http://localhost:8080/v1")
+    monkeypatch.setenv("AGENT_LLM_API_KEY", " test-key ")
+    monkeypatch.setenv("AGENT_LLM_BASE_URL", "http://localhost:8080/v1")
 
     assert agentcc_llm_kwargs() == {
         "base_url": "http://localhost:8080/v1",
@@ -47,8 +47,8 @@ def test_agentcc_env_overrides(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 def test_agentcc_kwargs_build_openai_llm(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv("AGENTCC_API_KEY", "test-key")
-    monkeypatch.delenv("AGENTCC_BASE_URL", raising=False)
+    monkeypatch.setenv("AGENT_LLM_API_KEY", "test-key")
+    monkeypatch.delenv("AGENT_LLM_BASE_URL", raising=False)
 
     llm = openai.LLM(model="gpt-4o-mini", temperature=0.2, **agentcc_llm_kwargs())
 
