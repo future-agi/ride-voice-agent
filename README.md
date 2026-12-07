@@ -60,7 +60,7 @@ Deepgram credentials, and an Agent Command Center API key.
 4. Talk to it locally in console mode:
 
    ```bash
-   uv run python agent/agent.py console
+   uv run python uber_voice_agent/agent.py console
    ```
 
    `DEMO_CALLER_ANI` chooses the seeded caller because console sessions have no
@@ -70,7 +70,7 @@ Deepgram credentials, and an Agent Command Center API key.
 5. Run the worker for rooms or telephony:
 
    ```bash
-   uv run python agent/agent.py dev
+   uv run python uber_voice_agent/agent.py dev
    ```
 
    For a completely containerized application runtime:
